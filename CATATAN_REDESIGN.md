@@ -79,7 +79,7 @@ Desain mengikuti skill [Hallmark](https://github.com/Nutlope/hallmark) supaya ti
 
 ## Performa di laptop yang lebih lemah
 
-- **Loader 000–100 sekarang dihitung oleh CSS** (`@property --loader-n` + `counter()` di `globals.css`), bukan JavaScript. Jadi angkanya langsung jalan begitu halaman tampil, walau JavaScript masih dimuat. GSAP hanya mengangkat tirai setelah hitungan selesai. Browser lama yang belum mendukung `mod()` otomatis memakai cadangan GSAP di `Loader.tsx`.
+- **Loader 000–100 berupa odometer CSS.** Tiap digit adalah gulungan angka 0–9 yang digeser dengan `transform`, memakai kurva yang sama dengan garis di bawahnya (keyframe `loader-ones`, `loader-tens` dan `loader-hundreds` di `globals.css`). Karena `transform` dijalankan kartu grafis, angka dan garis tetap jalan bareng walau JavaScript masih dimuat. GSAP hanya mengangkat tirai setelah keduanya selesai. Kalau durasi atau kurvanya diubah (`--dur-count`, `--ease-count`), keyframe angka perlu dibuat ulang supaya tetap selaras dengan garis.
 - **`will-change: transform` dihapus semua.** Di GPU yang lemah, lapisan permanen itu membuat satu frame bisa makan ~1 detik.
 - **Foto hero dan potret About sudah hitam-putih di filenya** (`instagram-01-print.jpg`, `rizki-profile-print.png`, dibuat dengan `sharp` dari file aslinya). Dulu warnanya dihilangkan pakai `filter` CSS, dan filter itu dihitung ulang setiap frame selama animasi zoom hero, sehingga animasinya patah-patah. Kalau mengganti foto hero, buat ulang versi hitam-putihnya, misalnya:
   `node -e "require('sharp')('public/images/instagram/instagram-01.jpg').grayscale().linear(0.928,-16.38).jpeg({quality:82,mozjpeg:true}).toFile('public/images/instagram/instagram-01-print.jpg')"`

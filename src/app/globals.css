@@ -21,31 +21,6 @@
   --ease-count: cubic-bezier(0.3, 0.1, 0.3, 1);
 }
 
-/* The intro count runs on these, so it moves from the first paint without waiting for JavaScript. */
-@property --loader-n {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --loader-h {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --loader-t {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --loader-o {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
-}
-
 /* ---------- type ---------- */
 
 h1,
@@ -284,39 +259,47 @@ html.js .loader {
 }
 
 .loader__count {
+  display: flex;
   font-size: var(--text-figure);
   font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
-html.js .loader__count {
-  animation: loader-count var(--dur-count) var(--ease-count) 0.1s both;
+/*
+ * The count is an odometer: each place is a strip of digits behind a one-digit window, moved by
+ * transform. Transforms run on the compositor, so the count keeps step with the bar even while
+ * the page's JavaScript is busy loading. The keyframe offsets below are the moments the eased
+ * count reaches each whole number, so the digits and the bar share one curve.
+ */
+.loader__place {
+  display: block;
+  height: 1em;
+  overflow: hidden;
 }
 
-@keyframes loader-count {
-  from {
-    --loader-n: 0;
-  }
-  to {
-    --loader-n: 100;
-  }
+.loader__strip {
+  display: block;
 }
 
-/* Hundreds, tens and ones are worked out from the one animated number and printed as counters. */
-@supports (width: mod(10px, 3px)) {
-  html.js .loader:not(.loader--js) .loader__count {
-    --loader-h: round(down, var(--loader-n) / 100);
-    --loader-t: mod(round(down, var(--loader-n) / 10), 10);
-    --loader-o: mod(var(--loader-n), 10);
-    counter-reset: loader-h var(--loader-h) loader-t var(--loader-t) loader-o var(--loader-o);
-  }
+.loader__strip span {
+  display: block;
+  height: 1em;
+}
 
-  html.js .loader:not(.loader--js) .loader__count span {
-    display: none;
-  }
+html.js .loader__strip {
+  animation: var(--dur-count) step-end 0.1s both;
+}
 
-  html.js .loader:not(.loader--js) .loader__count::after {
-    content: counter(loader-h) counter(loader-t) counter(loader-o);
-  }
+html.js .loader__place--h .loader__strip {
+  animation-name: loader-hundreds;
+}
+
+html.js .loader__place--t .loader__strip {
+  animation-name: loader-tens;
+}
+
+html.js .loader__place--o .loader__strip {
+  animation-name: loader-ones;
 }
 
 html.js .loader__bar span {
@@ -327,6 +310,129 @@ html.js .loader__bar span {
   to {
     transform: scaleX(1);
   }
+}
+
+@keyframes loader-ones {
+  0% { transform: translateY(0); }
+  2.403% { transform: translateY(-1em); }
+  4.164% { transform: translateY(-2em); }
+  5.608% { transform: translateY(-3em); }
+  6.853% { transform: translateY(-4em); }
+  7.961% { transform: translateY(-5em); }
+  8.966% { transform: translateY(-6em); }
+  9.89% { transform: translateY(-7em); }
+  10.751% { transform: translateY(-8em); }
+  11.559% { transform: translateY(-9em); }
+  12.322% { transform: translateY(0); }
+  13.049% { transform: translateY(-1em); }
+  13.742% { transform: translateY(-2em); }
+  14.408% { transform: translateY(-3em); }
+  15.049% { transform: translateY(-4em); }
+  15.669% { transform: translateY(-5em); }
+  16.27% { transform: translateY(-6em); }
+  16.854% { transform: translateY(-7em); }
+  17.423% { transform: translateY(-8em); }
+  17.978% { transform: translateY(-9em); }
+  18.522% { transform: translateY(0); }
+  19.055% { transform: translateY(-1em); }
+  19.578% { transform: translateY(-2em); }
+  20.093% { transform: translateY(-3em); }
+  20.6% { transform: translateY(-4em); }
+  21.1% { transform: translateY(-5em); }
+  21.595% { transform: translateY(-6em); }
+  22.084% { transform: translateY(-7em); }
+  22.569% { transform: translateY(-8em); }
+  23.05% { transform: translateY(-9em); }
+  23.528% { transform: translateY(0); }
+  24.002% { transform: translateY(-1em); }
+  24.475% { transform: translateY(-2em); }
+  24.945% { transform: translateY(-3em); }
+  25.414% { transform: translateY(-4em); }
+  25.883% { transform: translateY(-5em); }
+  26.351% { transform: translateY(-6em); }
+  26.819% { transform: translateY(-7em); }
+  27.287% { transform: translateY(-8em); }
+  27.756% { transform: translateY(-9em); }
+  28.226% { transform: translateY(0); }
+  28.697% { transform: translateY(-1em); }
+  29.171% { transform: translateY(-2em); }
+  29.647% { transform: translateY(-3em); }
+  30.125% { transform: translateY(-4em); }
+  30.606% { transform: translateY(-5em); }
+  31.091% { transform: translateY(-6em); }
+  31.579% { transform: translateY(-7em); }
+  32.071% { transform: translateY(-8em); }
+  32.568% { transform: translateY(-9em); }
+  33.07% { transform: translateY(0); }
+  33.576% { transform: translateY(-1em); }
+  34.089% { transform: translateY(-2em); }
+  34.607% { transform: translateY(-3em); }
+  35.132% { transform: translateY(-4em); }
+  35.663% { transform: translateY(-5em); }
+  36.202% { transform: translateY(-6em); }
+  36.748% { transform: translateY(-7em); }
+  37.303% { transform: translateY(-8em); }
+  37.866% { transform: translateY(-9em); }
+  38.438% { transform: translateY(0); }
+  39.02% { transform: translateY(-1em); }
+  39.612% { transform: translateY(-2em); }
+  40.215% { transform: translateY(-3em); }
+  40.83% { transform: translateY(-4em); }
+  41.456% { transform: translateY(-5em); }
+  42.095% { transform: translateY(-6em); }
+  42.748% { transform: translateY(-7em); }
+  43.415% { transform: translateY(-8em); }
+  44.097% { transform: translateY(-9em); }
+  44.795% { transform: translateY(0); }
+  45.511% { transform: translateY(-1em); }
+  46.244% { transform: translateY(-2em); }
+  46.996% { transform: translateY(-3em); }
+  47.769% { transform: translateY(-4em); }
+  48.564% { transform: translateY(-5em); }
+  49.382% { transform: translateY(-6em); }
+  50.226% { transform: translateY(-7em); }
+  51.096% { transform: translateY(-8em); }
+  51.994% { transform: translateY(-9em); }
+  52.924% { transform: translateY(0); }
+  53.888% { transform: translateY(-1em); }
+  54.888% { transform: translateY(-2em); }
+  55.927% { transform: translateY(-3em); }
+  57.011% { transform: translateY(-4em); }
+  58.142% { transform: translateY(-5em); }
+  59.326% { transform: translateY(-6em); }
+  60.57% { transform: translateY(-7em); }
+  61.879% { transform: translateY(-8em); }
+  63.264% { transform: translateY(-9em); }
+  64.734% { transform: translateY(0); }
+  66.304% { transform: translateY(-1em); }
+  67.99% { transform: translateY(-2em); }
+  69.816% { transform: translateY(-3em); }
+  71.814% { transform: translateY(-4em); }
+  74.028% { transform: translateY(-5em); }
+  76.53% { transform: translateY(-6em); }
+  79.437% { transform: translateY(-7em); }
+  82.978% { transform: translateY(-8em); }
+  87.748% { transform: translateY(-9em); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes loader-tens {
+  0% { transform: translateY(0); }
+  12.322% { transform: translateY(-1em); }
+  18.522% { transform: translateY(-2em); }
+  23.528% { transform: translateY(-3em); }
+  28.226% { transform: translateY(-4em); }
+  33.07% { transform: translateY(-5em); }
+  38.438% { transform: translateY(-6em); }
+  44.795% { transform: translateY(-7em); }
+  52.924% { transform: translateY(-8em); }
+  64.734% { transform: translateY(-9em); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes loader-hundreds {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-1em); }
 }
 
 .loader__bar {

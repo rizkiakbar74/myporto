@@ -4,15 +4,28 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { profile } from "@/data/profile";
 
+const DIGITS = Array.from("0123456789");
+
+/** One place of the odometer: a strip of digits behind a window one digit tall. */
+function Place({ place, digits }: { place: "h" | "t" | "o"; digits: string[] }) {
+  return (
+    <span className={`loader__place loader__place--${place}`}>
+      <span className="loader__strip">
+        {digits.map((digit) => (
+          <span key={digit}>{digit}</span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 /**
- * The intro curtain. The count from 000 to 100 and the bar under it are plain CSS
- * animations, so they start with the first paint and keep going while the page's
- * JavaScript is still downloading or hydrating. GSAP only lifts the sheet once the
- * count has finished.
+ * The intro curtain. The count from 000 to 100 and the bar under it are CSS transform
+ * animations on one curve, so they start with the first paint and stay together while the
+ * page's JavaScript is still loading. GSAP only lifts the sheet once both have finished.
  */
 export default function Loader({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
-  const count = useRef<HTMLSpanElement>(null);
   const done = useRef(onDone);
   done.current = onDone;
 
@@ -34,30 +47,11 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         .to(el, { yPercent: -100, duration: 0.95, ease: "expo.inOut" })
         .set(el, { display: "none" });
 
-      const counter = el.querySelector<HTMLElement>(".loader__count")!;
-      const cssCounts = "registerProperty" in CSS && CSS.supports("width", "mod(10px, 3px)");
-      let finished: Promise<unknown>;
-
-      if (cssCounts) {
-        const runs = counter.getAnimations();
-        finished = runs.length ? Promise.all(runs.map((run) => run.finished)) : Promise.resolve();
-      } else {
-        // Older browsers cannot count in CSS; GSAP writes the digits instead, picking up
-        // from however far the bar has already run.
-        el.classList.add("loader--js");
-        const progress = { value: 0 };
-        const elapsed = Number(counter.getAnimations()[0]?.currentTime ?? 0) / 1000;
-        finished = gsap
-          .to(progress, {
-            value: 100,
-            duration: Math.max(0.3, 1.95 - elapsed),
-            ease: "power1.out",
-            onUpdate: () => {
-              if (count.current) count.current.textContent = String(Math.round(progress.value)).padStart(3, "0");
-            },
-          })
-          .then();
-      }
+      // The count and the bar; not the sheet's own failsafe that hides it after eight seconds.
+      const runs = el
+        .getAnimations({ subtree: true })
+        .filter((run) => run instanceof CSSAnimation && run.animationName !== "loader-leave");
+      const finished = Promise.all(runs.map((run) => run.finished));
 
       let alive = true;
       const lift = () => {
@@ -76,7 +70,9 @@ export default function Loader({ onDone }: { onDone: () => void }) {
       <div className="loader__inner">
         <p className="loader__name">{profile.name}</p>
         <p className="loader__count figure">
-          <span ref={count}>000</span>
+          <Place place="h" digits={["0", "1"]} />
+          <Place place="t" digits={DIGITS} />
+          <Place place="o" digits={DIGITS} />
         </p>
         <div className="loader__bar">
           <span />
