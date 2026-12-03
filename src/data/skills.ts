@@ -7,7 +7,7 @@ export const skillGroups = [
   {
     title: "Current Portfolio Stack",
     description: "The stack used in this cinematic portfolio so it can run smoothly on Vercel.",
-    skills: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    skills: ["Next.js", "TypeScript", "GSAP", "Lenis", "Framer Motion"],
   },
   {
     title: "Design & Content",

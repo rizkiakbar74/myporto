@@ -1,6 +1,8 @@
 # Portfolio Muhammad Rizki Akbar
 
-Portfolio cinematic menggunakan **Next.js + TypeScript + Tailwind CSS + Framer Motion**.
+Portfolio cinematic menggunakan **Next.js + TypeScript + GSAP ScrollTrigger + Lenis + Framer Motion**.
+
+Detail redesign terbaru (efek, library, letak file) ada di [CATATAN_REDESIGN.md](CATATAN_REDESIGN.md).
 
 Website ini dibuat sebagai redesign dari portfolio lama agar tampil lebih modern, profesional, dan siap deploy di Vercel.
 

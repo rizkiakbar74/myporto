@@ -1,10 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Barlow, Sofia_Sans_Extra_Condensed } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const sofia = Sofia_Sans_Extra_Condensed({
+  subsets: ["latin"],
+  weight: ["200", "400"],
+  variable: "--font-sofia",
+  display: "swap",
+});
+
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["300", "400"],
+  variable: "--font-barlow",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Rizkiakbar74.Dev — Portfolio",
@@ -32,12 +44,16 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#05070D",
+  themeColor: "#1a1614",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={cn("font-sans", geist.variable)}>
+    <html lang="en" className={`${sofia.variable} ${barlow.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Marks the document as scripted before first paint, so the intro curtain only shows when it can also leave. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>{children}</body>
     </html>
   );
