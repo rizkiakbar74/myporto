@@ -22,9 +22,12 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         return;
       }
 
+      // Start only after the browser has painted twice: on a slow machine the first moments
+      // after load are spent hydrating and building every ScrollTrigger, and a counter started
+      // then would spend its whole run frozen at 000 and land on 100 in one jump.
       const progress = { value: 0 };
-      gsap
-        .timeline()
+      const intro = gsap
+        .timeline({ paused: true })
         .to(progress, {
           value: 100,
           duration: 1.7,
@@ -38,6 +41,11 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         .call(() => done.current())
         .to(el, { yPercent: -100, duration: 0.95, ease: "expo.inOut" })
         .set(el, { display: "none" });
+
+      let frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => intro.play());
+      });
+      return () => cancelAnimationFrame(frame);
     },
     { scope: root },
   );

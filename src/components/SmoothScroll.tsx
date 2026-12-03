@@ -20,7 +20,9 @@ export default function SmoothScroll({ locked }: { locked: boolean }) {
 
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    // Keep GSAP's lag smoothing: when a slow machine stalls for a moment, animations resume
+    // where they were instead of skipping ahead to where the clock says they should be.
+    gsap.ticker.lagSmoothing(500, 33);
 
     return () => {
       gsap.ticker.remove(tick);
