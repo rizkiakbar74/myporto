@@ -82,14 +82,11 @@ export default function About() {
     <section className="about" id="tentang" ref={root}>
       <div className="about__pin">
         <div className="container about__grid">
-          <figure className="about__figure">
+          <div className="about__figure">
             <div className="about__plate">
               <Image src={portraitPhoto.src} alt={portraitPhoto.alt} sizes="(min-width: 60rem) 34vw, 90vw" placeholder="blur" />
             </div>
-            <figcaption className="caption">
-              {profile.name}, {profile.location}
-            </figcaption>
-          </figure>
+          </div>
           <h2 className="about__statement" aria-label={statement}>
             {statement.split(" ").map((word, index) => (
               <span className="about__word" aria-hidden="true" key={`${word}-${index}`}>

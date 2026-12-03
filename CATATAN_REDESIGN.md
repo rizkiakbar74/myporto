@@ -26,7 +26,7 @@ Tailwind masih terpasang di `package.json` tetapi halaman baru tidak memakainya 
 | --- | --- | --- | --- |
 | 1 | GSAP + ScrollTrigger | Hampir semua section. Nav yang sembunyi saat scroll turun, garis progres di atas, judul yang naik per huruf | `src/lib/gsap.ts`, `src/components/Split.tsx`, `src/components/Nav.tsx` |
 | 2 | Motion | Tombol magnetik (hero dan kontak), kursor kotak amber yang membesar di atas link, menu mobile, baris Skills yang muncul berurutan | `Magnetic.tsx`, `Cursor.tsx`, `Nav.tsx`, `sections/Skills.tsx` |
-| 3 | Parallax | Foto hero, foto di dalam tiap kartu project, foto puncak Cikuray, tiga kolom galeri dengan kecepatan berbeda, wordmark di footer | `sections/Hero.tsx`, `Projects.tsx`, `Gallery.tsx`, `Contact.tsx` |
+| 3 | Parallax | Foto hero, foto di dalam tiap kartu project, foto Rinjani, tiga kolom galeri dengan kecepatan berbeda, wordmark di footer | `sections/Hero.tsx`, `Projects.tsx`, `Gallery.tsx`, `Contact.tsx` |
 | 4 | Pinned section | About (kalimat terbaca kata per kata sambil layar ditahan) dan Experience (5 pekerjaan bergantian di satu layar, tahun berganti) | `sections/About.tsx`, `sections/Experience.tsx` |
 | 5 | Horizontal scroll | Section Projects: layar ditahan, scroll vertikal menggeser 7 project ke samping, kartu ikut miring sesuai kecepatan scroll | `sections/Projects.tsx` |
 | 6 | Lenis | Smooth scroll seluruh halaman, disinkronkan dengan ticker GSAP. Link menu juga meluncur halus | `src/components/SmoothScroll.tsx`, `src/lib/scroll.ts` |
@@ -34,11 +34,12 @@ Tailwind masih terpasang di `package.json` tetapi halaman baru tidak memakainya 
 
 ## Tambahan kreatif
 
-- **Angka 2.821**: tinggi Gunung Cikuray dari papan di foto Instagram, dihitung naik saat section galeri masuk layar.
+- **Angka 3.726**: tinggi puncak Gunung Rinjani, dihitung naik saat section galeri masuk layar, di samping foto Danau Segara Anak.
 - **Foto hitam putih yang berubah warna** saat disentuh kursor (galeri dan screenshot project).
 - **Dua baris teks berjalan** di bawah hero yang bergerak berlawanan arah mengikuti scroll (bukan loop otomatis).
 - **Angka yang menghitung naik**: 2023, IPK 3,43, nilai 83,75 (semua dari data lama).
 - **Jam Bogor (WIB)** yang hidup di footer.
+- **Tanpa caption foto**: label "Plate 01" dan seterusnya sudah dihapus atas permintaan.
 - **Label kursor**: tulisan "Open" di atas project dan "Instagram" di atas foto galeri.
 - **Tekstur grain** halus di section About dan Skills.
 
@@ -46,7 +47,7 @@ Tailwind masih terpasang di `package.json` tetapi halaman baru tidak memakainya 
 
 - Foto diambil dari `public/images/instagram/` (15 foto Instagram yang sudah ada di repo) dan `public/images/rizki-profile.png`.
 - Instagram tidak bisa diunduh langsung tanpa login, jadi tidak ada foto baru yang ditarik dari sana. Kalau mau menambah foto: taruh file di `public/images/instagram/`, lalu daftarkan di `src/data/photos.ts`.
-- Foto hero: `instagram-01.jpg`. Foto puncak: `instagram-06.jpg`. Sisanya masuk galeri.
+- Foto hero: `instagram-01.jpg`. Foto di samping angka 3.726: `rinjani-summit.jpg` (Danau Segara Anak, dari postingan Instagram Rinjani). Sisanya, termasuk foto Cikuray `instagram-06.jpg`, masuk galeri.
 
 ## Skill Hallmark
 

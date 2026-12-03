@@ -85,7 +85,6 @@ export default function Hero({ ready }: { ready: boolean }) {
               </a>
             </Magnetic>
           </div>
-          <p className="caption hero__caption hero__fade">{heroPhoto.plate}, above the clouds</p>
         </div>
       </div>
     </section>

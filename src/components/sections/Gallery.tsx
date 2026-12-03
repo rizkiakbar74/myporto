@@ -4,12 +4,12 @@ import { useRef } from "react";
 import Image from "next/image";
 import Split from "@/components/Split";
 import { DESKTOP, gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
-import { galleryPlates, summitPhoto, type Plate } from "@/data/photos";
+import { galleryPhotos, summitPhoto, type Photo } from "@/data/photos";
 import { profile } from "@/data/profile";
 
 // Three columns, dealt in order, so the page reads left to right before it starts to drift.
-const columns: Plate[][] = [[], [], []];
-galleryPlates.forEach((item, index) => columns[index % 3].push(item));
+const columns: Photo[][] = [[], [], []];
+galleryPhotos.forEach((item, index) => columns[index % 3].push(item));
 
 export default function Gallery() {
   const root = useRef<HTMLElement>(null);
@@ -19,11 +19,11 @@ export default function Gallery() {
       const mm = gsap.matchMedia();
 
       mm.add(MOTION_OK, () => {
-        // The summit height counts up to the number painted on the sign in the photograph.
+        // The summit height of Rinjani counts up as the section arrives.
         const height = root.current!.querySelector<HTMLElement>(".summit__value")!;
         const counter = { value: 0 };
         gsap.to(counter, {
-          value: 2821,
+          value: 3726,
           duration: 2.2,
           ease: "power3.out",
           scrollTrigger: { trigger: height, start: "top 85%", once: true },
@@ -69,27 +69,26 @@ export default function Gallery() {
         <div className="summit__copy">
           <Split text="Off the clock" className="section-head" />
           <p className="figure summit__figure">
-            <span className="summit__value">2,821</span>
+            <span className="summit__value">3,726</span>
           </p>
-          <p className="summit__label">metres above sea level, Gunung Cikuray</p>
+          <p className="summit__label">metres above sea level, the summit of Gunung Rinjani</p>
           <p>Weekdays go to code and IT support. The days off go uphill.</p>
           <a className="link" href={profile.instagram} target="_blank" rel="noreferrer">
             Follow {profile.instagramHandle} on Instagram
           </a>
         </div>
-        <figure className="summit__figure-plate">
+        <div className="summit__figure-plate">
           <div className="summit__plate photo">
             <Image src={summitPhoto.src} alt={summitPhoto.alt} sizes="(min-width: 60rem) 44vw, 92vw" placeholder="blur" />
           </div>
-          <figcaption className="caption">{summitPhoto.plate}, the summit sign</figcaption>
-        </figure>
+        </div>
       </div>
 
       <div className="container prints">
         {columns.map((column, index) => (
           <div className="prints__col" key={index}>
             {column.map((item) => (
-              <figure className="print" key={item.plate}>
+              <figure className="print" key={item.src.src}>
                 <a
                   className="print__frame photo"
                   href={profile.instagram}
@@ -100,7 +99,6 @@ export default function Gallery() {
                 >
                   <Image src={item.src} alt={item.alt} sizes="(min-width: 60rem) 30vw, 46vw" placeholder="blur" />
                 </a>
-                <figcaption className="caption">{item.plate}</figcaption>
               </figure>
             ))}
           </div>

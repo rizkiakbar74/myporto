@@ -14,33 +14,31 @@ import p12 from "../../public/images/instagram/instagram-12.jpg";
 import p13 from "../../public/images/instagram/instagram-13.jpg";
 import p14 from "../../public/images/instagram/instagram-14.jpg";
 import p15 from "../../public/images/instagram/instagram-15.jpg";
+import rinjani from "../../public/images/instagram/rinjani-summit.jpg";
 import portrait from "../../public/images/rizki-profile.png";
 
-export type Plate = { src: StaticImageData; alt: string; plate: string };
+export type Photo = { src: StaticImageData; alt: string };
 
-const plate = (src: StaticImageData, n: number, alt: string): Plate => ({
-  src,
-  alt,
-  plate: `Plate ${String(n).padStart(2, "0")}`,
-});
+const photo = (src: StaticImageData, alt: string): Photo => ({ src, alt });
 
 /** Static imports give every photo its real width and height, so nothing shifts while it loads. */
-export const heroPhoto = plate(p01, 1, "Rizki looking out over a sea of clouds from a mountain ridge");
-export const portraitPhoto: Plate = { src: portrait, alt: "Portrait of Muhammad Rizki Akbar", plate: "Portrait" };
-export const summitPhoto = plate(p06, 6, "Rizki beside the summit sign of Gunung Cikuray, 2,821 metres above sea level");
+export const heroPhoto = photo(p01, "Rizki looking out over a sea of clouds from a mountain ridge");
+export const portraitPhoto = photo(portrait, "Portrait of Muhammad Rizki Akbar");
+export const summitPhoto = photo(rinjani, "Rizki at the shore of Segara Anak, the crater lake of Gunung Rinjani");
 
-export const galleryPlates: Plate[] = [
-  plate(p03, 3, "Rizki on a ridge at sunrise with volcanoes on the horizon"),
-  plate(p02, 2, "Rizki sitting at a crater rim holding the Indonesian flag"),
-  plate(p04, 4, "Rizki standing in a valley under heavy cloud"),
-  plate(p05, 5, "Rizki with a pack at a trailhead"),
-  plate(p07, 7, "Rizki resting on a fallen tree in mountain forest"),
-  plate(p08, 8, "Rizki with a finisher medal at Papandayan Trail Run 2025"),
-  plate(p09, 9, "Rizki in a meadow with a mountain peak behind him"),
-  plate(p10, 10, "Rizki among tea terraces below a cloud-covered mountain"),
-  plate(p11, 11, "Rizki at a viewpoint above a bay"),
-  plate(p12, 12, "Rizki on a crater rim facing a forested peak"),
-  plate(p13, 13, "Rizki leaning on a lookout rail in thick mist"),
-  plate(p14, 14, "Rizki with arms open toward a sea of clouds"),
-  plate(p15, 15, "Rizki on a bridge over a river at sunset"),
+export const galleryPhotos: Photo[] = [
+  photo(p03, "Rizki on a ridge at sunrise with volcanoes on the horizon"),
+  photo(p02, "Rizki sitting at a crater rim holding the Indonesian flag"),
+  photo(p04, "Rizki standing in a valley under heavy cloud"),
+  photo(p05, "Rizki with a pack at a trailhead"),
+  photo(p06, "Rizki beside the summit sign of Gunung Cikuray"),
+  photo(p07, "Rizki resting on a fallen tree in mountain forest"),
+  photo(p08, "Rizki with a finisher medal at Papandayan Trail Run 2025"),
+  photo(p09, "Rizki in a meadow with a mountain peak behind him"),
+  photo(p10, "Rizki among tea terraces below a cloud-covered mountain"),
+  photo(p11, "Rizki at a viewpoint above a bay"),
+  photo(p12, "Rizki on a crater rim facing a forested peak"),
+  photo(p13, "Rizki leaning on a lookout rail in thick mist"),
+  photo(p14, "Rizki with arms open toward a sea of clouds"),
+  photo(p15, "Rizki on a bridge over a river at sunset"),
 ];

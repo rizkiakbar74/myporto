@@ -1,5 +1,5 @@
 /* Hallmark · shape: Photographic · genre: atmospheric · theme: Darkroom (deal 3/3, seed personal-portfolio-programmer-operations-4abe·5bcde295·2026-12-03·r0) · redesign: full
- * hero: Poster · nav: edge-aligned wordmark, six links, one action · footer: a mast, the wordmark under the meta row · imagery: photographs, the owner's own · signature: the 2,821 m summit figure counting up beside the Cikuray print · darkroom: amber
+ * hero: Poster · nav: edge-aligned wordmark, six links, one action · footer: a mast, the wordmark under the meta row · imagery: photographs, the owner's own · signature: the 3,726 m Rinjani summit figure counting up beside the Segara Anak print · darkroom: amber
  * axes: dark/display-condensed/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V4 · weakest: R, the owner asked for pins, a rail, parallax and smooth scroll together; kept each to one section and cut the looping marquee, the rain background and the tilt cards */
 /* Hallmark · waive 26b · no form control and no aria-disabled anywhere on the portfolio · every control on this portfolio is a link or the menu button, and none of them is ever disabled */
@@ -506,10 +506,6 @@ html.menu-open .nav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-}
-
-.hero__caption {
-  margin-left: auto;
 }
 
 /* ---------- strip ---------- */
@@ -1145,10 +1141,6 @@ html.menu-open .nav {
     margin-top: calc(var(--text-mega) * -0.5);
     padding-top: 0;
     padding-bottom: var(--space-2xl);
-  }
-
-  .hero__caption {
-    margin-left: 0;
   }
 
   .about__pin {
