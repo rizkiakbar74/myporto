@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { DESKTOP, gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import Split from "@/components/Split";
+import { DESKTOP, gsap, MOTION_OK, SplitText, useGSAP } from "@/lib/gsap";
 import { education } from "@/data/education";
 import { portraitPhoto } from "@/data/photos";
 import { profile } from "@/data/profile";
@@ -14,6 +15,10 @@ const figures = [
   { value: 3.43, decimals: 2, label: "GPA, Bachelor of Information Systems" },
   { value: 83.75, decimals: 2, label: "Final score, vocational school in Multimedia" },
 ];
+
+/** Each digit spins through the strip this many full turns before it lands. */
+const ROLLS = 2;
+const STRIP = Array.from({ length: (ROLLS + 1) * 10 }, (_, index) => String(index % 10));
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
@@ -49,29 +54,75 @@ export default function About() {
       });
 
       mm.add(MOTION_OK, () => {
-        // Figures count up to their real values once.
-        gsap.utils.toArray<HTMLElement>(".about__value").forEach((el) => {
-          const end = Number(el.dataset.value);
-          const decimals = Number(el.dataset.decimals);
-          const counter = { value: 0 };
-          gsap.to(counter, {
-            value: end,
-            duration: 1.8,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 90%", once: true },
-            onUpdate: () => {
-              el.textContent = counter.value.toFixed(decimals);
-            },
+        // The two paragraphs come up line by line from behind a mask, each when it is reached.
+        gsap.utils.toArray<HTMLElement>(".about__cols p").forEach((paragraph, index) => {
+          SplitText.create(paragraph, {
+            type: "lines",
+            mask: "lines",
+            autoSplit: true,
+            onSplit: (self) =>
+              gsap.from(self.lines, {
+                yPercent: 105,
+                duration: 1.1,
+                ease: "expo.out",
+                stagger: 0.09,
+                delay: index * 0.15,
+                scrollTrigger: { trigger: paragraph, start: "top 86%", once: true },
+              }),
           });
         });
 
-        gsap.from(".about__body [data-rise]", {
-          y: 36,
-          autoAlpha: 0,
-          duration: 1,
+        // Each figure: its rule draws down, the digits spin into place like a counter, then the label settles.
+        gsap.utils.toArray<HTMLElement>(".about__fig").forEach((fig, index) => {
+          const strips = fig.querySelectorAll<HTMLElement>(".about__strip");
+          gsap
+            .timeline({
+              delay: index * 0.12,
+              scrollTrigger: { trigger: fig, start: "top 88%", once: true },
+            })
+            .from(fig.querySelector(".about__rule"), { scaleY: 0, duration: 0.9, ease: "expo.inOut" }, 0)
+            .fromTo(
+              strips,
+              { y: (_, el: HTMLElement) => `${-Number(el.dataset.digit)}em` },
+              { y: (_, el: HTMLElement) => `${-(ROLLS * 10 + Number(el.dataset.digit))}em`, duration: 1.9, ease: "expo.out", stagger: 0.11 },
+              0.15,
+            )
+            .from(fig.querySelector(".about__point"), { autoAlpha: 0, duration: 0.4 }, 0.6)
+            .from(fig.querySelector("dt"), { y: 18, autoAlpha: 0, duration: 0.9, ease: "expo.out" }, 0.75);
+        });
+
+        // Education: the title rises letter by letter, every row draws its rule and lifts the school in.
+        gsap.from(".about__subhead .split__char", {
+          yPercent: 115,
+          duration: 1.1,
           ease: "expo.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: ".about__body", start: "top 80%", once: true },
+          stagger: 0.03,
+          scrollTrigger: { trigger: ".about__subhead", start: "top 88%", once: true },
+        });
+
+        gsap.utils.toArray<HTMLElement>(".sheet--edu .sheet__row").forEach((row) => {
+          const school = SplitText.create(row.querySelector(".sheet__value"), { type: "lines", mask: "lines" });
+          gsap
+            .timeline({ scrollTrigger: { trigger: row, start: "top 88%", once: true } })
+            .from(row.querySelector(".sheet__rule"), { scaleX: 0, duration: 1.2, ease: "expo.inOut" }, 0)
+            .from(row.querySelector(".sheet__label"), { x: -24, autoAlpha: 0, duration: 0.9, ease: "expo.out" }, 0.3)
+            .from(school.lines, { yPercent: 105, duration: 1, ease: "expo.out", stagger: 0.08 }, 0.35)
+            .from(row.querySelector(".sheet__note"), { x: 24, autoAlpha: 0, duration: 0.9, ease: "expo.out" }, 0.45);
+        });
+      });
+
+      // On wide screens the three figures drift at different speeds as the page passes them.
+      mm.add(DESKTOP, () => {
+        gsap.utils.toArray<HTMLElement>(".about__fig").forEach((fig, index) => {
+          gsap.fromTo(
+            fig,
+            { yPercent: 8 * (index + 1) },
+            {
+              yPercent: -8 * (index + 1),
+              ease: "none",
+              scrollTrigger: { trigger: ".about__figures", start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
         });
       });
     },
@@ -99,30 +150,52 @@ export default function About() {
 
       <div className="well grained about__body">
         <div className="container about__cols">
-          <p className="lead" data-rise>
-            {profile.about}
-          </p>
-          <p data-rise>{profile.subheadline}</p>
+          <p className="lead">{profile.about}</p>
+          <p>{profile.subheadline}</p>
         </div>
 
         <dl className="container about__figures">
-          {figures.map((item) => (
-            <div className="about__fig" key={item.label} data-rise>
-              <dt>{item.label}</dt>
-              <dd className="figure about__value" data-value={item.value} data-decimals={item.decimals}>
-                {item.value.toFixed(item.decimals)}
-              </dd>
-            </div>
-          ))}
+          {figures.map((item) => {
+            const text = item.value.toFixed(item.decimals);
+            return (
+              <div className="about__fig" key={item.label}>
+                <span className="about__rule" aria-hidden="true" />
+                <dt>{item.label}</dt>
+                <dd className="figure about__value">
+                  <span className="sr-only">{text}</span>
+                  <span className="about__digits" aria-hidden="true">
+                    {Array.from(text).map((char, index) =>
+                      char === "." ? (
+                        <span className="about__point" key={index}>
+                          .
+                        </span>
+                      ) : (
+                        <span className="about__place" key={index}>
+                          <span
+                            className="about__strip"
+                            data-digit={char}
+                            style={{ transform: `translateY(${-(ROLLS * 10 + Number(char))}em)` }}
+                          >
+                            {STRIP.map((digit, at) => (
+                              <span key={at}>{digit}</span>
+                            ))}
+                          </span>
+                        </span>
+                      ),
+                    )}
+                  </span>
+                </dd>
+              </div>
+            );
+          })}
         </dl>
 
         <div className="container">
-          <h3 className="about__subhead" data-rise>
-            Education
-          </h3>
-          <ul className="sheet">
+          <Split text="Education" as="h3" className="about__subhead" animate={false} />
+          <ul className="sheet sheet--edu">
             {education.map((item) => (
-              <li className="sheet__row" key={item.school} data-rise>
+              <li className="sheet__row" key={item.school}>
+                <span className="sheet__rule" aria-hidden="true" />
                 <span className="sheet__label">{item.period}</span>
                 <span className="sheet__value">{item.school}</span>
                 <span className="sheet__note">

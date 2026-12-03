@@ -37,7 +37,12 @@ Tailwind masih terpasang di `package.json` tetapi halaman baru tidak memakainya 
 - **Angka 3.726**: tinggi puncak Gunung Rinjani, dihitung naik saat section galeri masuk layar, di samping foto Danau Segara Anak.
 - **Foto hitam putih yang berubah warna** saat disentuh kursor (galeri dan screenshot project).
 - **Dua baris teks berjalan** di bawah hero yang bergerak berlawanan arah mengikuti scroll (bukan loop otomatis).
-- **Angka yang menghitung naik**: 2023, IPK 3,43, nilai 83,75 (semua dari data lama).
+- **Bagian bawah About** (`sections/About.tsx`):
+  - Dua paragraf muncul baris per baris dari balik masker (GSAP `SplitText`).
+  - Angka 2023, IPK 3,43 dan nilai 83,75 berputar seperti mesin slot: tiap digit menggulung dua putaran lalu berhenti di angka aslinya. Garis vertikal di kirinya tergambar dari atas, dan titik desimalnya amber.
+  - Di layar lebar, ketiga angka itu bergeser dengan kecepatan berbeda saat di-scroll.
+  - Judul "Education" naik per huruf. Tiap baris pendidikan menggambar garisnya dari kiri, lalu tanggal, nama sekolah dan keterangan masuk bergantian.
+  - Saat disentuh kursor, nama sekolah bergeser sedikit dan berubah amber.
 - **Jam Bogor (WIB)** yang hidup di footer.
 - **Tanpa caption foto**: label "Plate 01" dan seterusnya sudah dihapus atas permintaan.
 - **Label kursor**: tulisan "Open" di atas project dan "Instagram" di atas foto galeri.

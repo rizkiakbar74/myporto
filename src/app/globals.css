@@ -75,6 +75,15 @@ h3 {
   display: inline-block;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---------- controls ---------- */
 
 .btn {
@@ -779,11 +788,19 @@ html.menu-open .nav {
 }
 
 .about__fig {
+  position: relative;
   display: flex;
   flex-direction: column-reverse;
   gap: var(--space-sm);
   padding-inline: var(--space-lg);
-  border-left: var(--rule-hair) solid var(--color-rule);
+}
+
+.about__rule {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--rule-hair);
+  background: var(--color-rule);
+  transform-origin: top center;
 }
 
 .about__fig dt {
@@ -795,6 +812,55 @@ html.menu-open .nav {
 .about__value {
   font-size: clamp(4.5rem, 11vw, 11rem);
   font-variant-numeric: tabular-nums;
+}
+
+/* Every digit is a strip of 0-9 behind a one-digit window; the strip rolls a few turns and lands. */
+.about__digits {
+  display: flex;
+  line-height: 1;
+}
+
+.about__place {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.about__strip {
+  display: block;
+}
+
+.about__strip span {
+  display: block;
+  height: 1em;
+}
+
+.about__point {
+  display: block;
+  color: var(--color-accent);
+}
+
+/* Education rows draw their own rule; hovering one lifts the school into the accent. */
+.sheet--edu .sheet__row {
+  border-top: 0;
+}
+
+.sheet--edu .sheet__value,
+.sheet--edu .sheet__note {
+  transition:
+    color var(--dur-short) var(--ease-out),
+    translate var(--dur-short) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .sheet--edu .sheet__row:hover .sheet__value {
+    color: var(--color-accent);
+    translate: var(--space-sm) 0;
+  }
+
+  .sheet--edu .sheet__row:hover .sheet__note {
+    color: var(--color-ink);
+  }
 }
 
 .about__subhead,
