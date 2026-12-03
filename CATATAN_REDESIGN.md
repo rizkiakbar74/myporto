@@ -77,6 +77,13 @@ Desain mengikuti skill [Hallmark](https://github.com/Nutlope/hallmark) supaya ti
 2. Screenshot project pertama (`cinematic-portfolio.png`) masih gambar situs lama yang gelap. Sebaiknya diganti screenshot tampilan baru.
 3. Deskripsi project pertama di `src/data/projects.ts` masih menyebut Tailwind CSS.
 
+## Performa di laptop yang lebih lemah
+
+- **Loader 000–100 sekarang dihitung oleh CSS** (`@property --loader-n` + `counter()` di `globals.css`), bukan JavaScript. Jadi angkanya langsung jalan begitu halaman tampil, walau JavaScript masih dimuat. GSAP hanya mengangkat tirai setelah hitungan selesai. Browser lama yang belum mendukung `mod()` otomatis memakai cadangan GSAP di `Loader.tsx`.
+- **`will-change: transform` dihapus semua.** Di GPU yang lemah, lapisan permanen itu membuat satu frame bisa makan ~1 detik.
+- **Foto hero dan potret About sudah hitam-putih di filenya** (`instagram-01-print.jpg`, `rizki-profile-print.png`, dibuat dengan `sharp` dari file aslinya). Dulu warnanya dihilangkan pakai `filter` CSS, dan filter itu dihitung ulang setiap frame selama animasi zoom hero, sehingga animasinya patah-patah. Kalau mengganti foto hero, buat ulang versi hitam-putihnya, misalnya:
+  `node -e "require('sharp')('public/images/instagram/instagram-01.jpg').grayscale().linear(0.928,-16.38).jpeg({quality:82,mozjpeg:true}).toFile('public/images/instagram/instagram-01-print.jpg')"`
+
 ## Menjalankan di lokal
 
 ```bash

@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import p01 from "../../public/images/instagram/instagram-01.jpg";
+import p01 from "../../public/images/instagram/instagram-01-print.jpg";
 import p02 from "../../public/images/instagram/instagram-02.jpg";
 import p03 from "../../public/images/instagram/instagram-03.jpg";
 import p04 from "../../public/images/instagram/instagram-04.jpg";
@@ -15,13 +15,18 @@ import p13 from "../../public/images/instagram/instagram-13.jpg";
 import p14 from "../../public/images/instagram/instagram-14.jpg";
 import p15 from "../../public/images/instagram/instagram-15.jpg";
 import rinjani from "../../public/images/instagram/rinjani-summit.jpg";
-import portrait from "../../public/images/rizki-profile.png";
+import portrait from "../../public/images/rizki-profile-print.png";
 
 export type Photo = { src: StaticImageData; alt: string };
 
 const photo = (src: StaticImageData, alt: string): Photo => ({ src, alt });
 
-/** Static imports give every photo its real width and height, so nothing shifts while it loads. */
+/**
+ * Static imports give every photo its real width and height, so nothing shifts while it loads.
+ * The hero and portrait files are already printed in black and white (made with sharp from
+ * instagram-01.jpg and rizki-profile.png): they move during the intro and the pinned About,
+ * and a CSS filter on them would be redrawn on every frame.
+ */
 export const heroPhoto = photo(p01, "Rizki looking out over a sea of clouds from a mountain ridge");
 export const portraitPhoto = photo(portrait, "Portrait of Muhammad Rizki Akbar");
 export const summitPhoto = photo(rinjani, "Rizki at the shore of Segara Anak, the crater lake of Gunung Rinjani");
